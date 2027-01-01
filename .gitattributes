@@ -1,0 +1,26 @@
+# 1. Core Programming Languages (Detected by default, listed for clarity)
+*.dart linguist-detectable=true
+*.cpp linguist-detectable=true
+*.cc linguist-detectable=true
+*.c linguist-detectable=true
+*.h linguist-detectable=true
+*.hpp linguist-detectable=true
+
+# 2. Force-Show Build, Config, and Markup Languages
+CMakeLists.txt linguist-detectable=true
+*.cmake linguist-detectable=true
+*.yaml linguist-detectable=true
+*.yml linguist-detectable=true
+*.sh linguist-detectable=true
+*.json linguist-detectable=true
+*.md linguist-detectable=true
+*.desktop linguist-detectable=true
+
+# 3. Exclude Build Outputs, Tooling, and Generated Files
+# Prevents generated CMake or Flutter artifacts from skewing language percentages
+build/** linguist-vendored
+.dart_tool/** linguist-vendored
+linux/flutter/ephemeral/** linguist-vendored
+*.g.dart linguist-generated=true
+*.freezed.dart linguist-generated=true
+pubspec.lock linguist-generated=true
