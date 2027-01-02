@@ -6,11 +6,11 @@ class TitleBar extends StatefulWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     required this.actions,
-    this.loading,
+    this.leading,
   });
 
   final String title;
-  final Widget? loading;
+  final Widget? leading;
   final List<Widget> actions;
 
   @override
