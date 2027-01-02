@@ -1,5 +1,7 @@
+import 'package:file_manager/widgets/title_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import '../../core/commands/app_commands.dart';
 import '../../core/theme/app_theme.dart';
@@ -34,8 +36,17 @@ class _AppShellState extends ConsumerState<AppShell> {
       child: Focus(
         autofocus: true,
         child: Scaffold(
-          appBar: AppBar(
-            title: const Text('Files'),
+          appBar: TitleBar(
+            title: '${p.posix.basename(state.pane.tab.path)} · Files',
+            leading: width >= 640
+                ? null
+                : Builder(
+                    builder: (context) => IconButton(
+                      tooltip: 'Places',
+                      onPressed: () => Scaffold.of(context).openDrawer(),
+                      icon: Icon(Icons.menu),
+                    ),
+                  ),
             actions: [
               IconButton(
                 tooltip: 'Dual pane (F3)',
