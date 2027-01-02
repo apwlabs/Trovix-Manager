@@ -126,3 +126,12 @@ if(NOT CMAKE_BUILD_TYPE MATCHES "Debug")
   install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
     COMPONENT Runtime)
 endif()
+
+
+add_library(fm_native SHARED native/transfer.cpp)
+target_compile_features(fm_native PRIVATE cxx_std_17)
+find_package(Threads REQUIRED)
+target_link_libraries(fm_native PRIVATE Threads::Threads)
+add_dependencies(${BINARY_NAME} fm_native)
+install(TARGETS fm_native LIBRARY DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+  COMPONENT Runtime)
