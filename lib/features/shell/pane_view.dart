@@ -1,3 +1,4 @@
+import 'package:file_manager/features/browser/file_list.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -121,11 +122,12 @@ class PaneView extends ConsumerWidget {
             ),
             const Divider(height: 1),
             Expanded(
-              child: Center(
-                child: Text(
-                  'File listing arrives in Fragment 2',
-                  style: TextStyle(color: colors.onSurfaceVariant),
-                ),
+              child: FileList(
+                path: pane.tab.path,
+                onOpen: (path) {
+                  ws.activate(index);
+                  ws.navigate(path);
+                },
               ),
             ),
           ],
